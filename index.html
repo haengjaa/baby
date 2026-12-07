@@ -8,8 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 다정하고 차분하게, 부부 둘이 넘겨보는 수첩
    IDEA: 보건소에서 받는 모자보건수첩 — 주차별 페이지에 도장을 찍듯 체크
@@ -19,8 +18,8 @@
 :root{color-scheme:dark;--bg:#22242a;--card:#2c2f36;--ink:#eef0f3;--mute:#a3a8b3;--rose:#33363e;--rose2:#2c2f36;--plum:#f0b8d4;--mint:#4fd1ad;--warn:#fb923c;--line:#3d4049}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.15;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Sans KR",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
 a{color:var(--plum)}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
@@ -55,7 +54,7 @@ nav.tabs a[aria-current=page]{background:var(--plum);color:var(--bg);font-weight
 .hero{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;background:var(--rose2);border-radius:22px;padding:20px}
 .ring{position:relative;aspect-ratio:1}.ring svg{width:100%;height:100%;display:block}
 .ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring b{font:700 52px/1 "Gowun Batang",serif;color:var(--plum)}
+.ring b{font:700 52px/1 "Noto Sans KR",sans-serif;color:var(--plum)}
 .hero h2{font-size:clamp(26px,5vw,38px)}
 .due{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .due label{font-size:14px;color:var(--mute)}
@@ -66,7 +65,7 @@ nav.tabs a[aria-current=page]{background:var(--plum);color:var(--bg);font-weight
 .strip i.has::after{content:"";position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:var(--warn)}
 .strip i.ok::after{background:var(--mint)}
 .sec{margin-top:28px}.sec h3{font-size:22px;margin-bottom:10px}
-.kd{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.kd div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.kd b{display:block;font:700 20px/1.3 "Gowun Batang",serif;color:var(--plum);white-space:nowrap}.kd div.past{opacity:.5}
+.kd{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.kd div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.kd b{display:block;font:700 20px/1.3 "Noto Sans KR",sans-serif;color:var(--plum);white-space:nowrap}.kd div.past{opacity:.5}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
 @media(max-width:600px){.hero{grid-template-columns:1fr;text-align:center}.ring{max-width:200px;margin:0 auto}.due{justify-content:center}.strip{grid-template-columns:repeat(10,minmax(0,1fr))}}
 </style>
@@ -119,7 +118,7 @@ details p{margin:6px 0;font-size:15px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .ben{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}
 .ben h4{margin:0;font-size:17px}
-.amt{font:700 24px/1.2 "Gowun Batang",serif;color:var(--plum)}
+.amt{font:700 24px/1.2 "Noto Sans KR",sans-serif;color:var(--plum)}
 .st{align-self:flex-start;font-size:12px;border-radius:6px;padding:1px 8px;font-weight:700}
 .st.now{background:var(--mint);color:#fff}.st.after{background:var(--rose);color:var(--plum)}.st.new{background:var(--plum);color:var(--bg)}.st.plan{border:1px solid var(--warn);color:var(--warn)}.st.end{background:var(--line);color:var(--mute)}
 .ben p{margin:0;font-size:15px}.ben .src{font-size:12px;color:var(--mute);margin-top:auto;padding-top:6px}
