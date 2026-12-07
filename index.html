@@ -201,10 +201,10 @@ pre.rules{background:var(--bg);border:1px solid var(--line);border-radius:12px;p
 service cloud.firestore {
   match /databases/{database}/documents {
     match /families/{fid} {
-      allow read, write: if fid.size() >= 24;
+      allow read, write: if fid.size() >= 20;
     }
     match /families/{fid}/{rest=**} {
-      allow read, write: if fid.size() >= 24;
+      allow read, write: if fid.size() >= 20;
     }
   }
 }</pre>
@@ -365,7 +365,7 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e)
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
 function parseCfg(t){const o={};for(const k of ["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"]){const m=t.match(new RegExp(k+'\\s*["\']?\\s*:\\s*["\']([^"\']+)["\']'));if(m)o[k]=m[1]}return o.apiKey&&o.projectId&&o.appId?o:null}
-const newFid=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,x=>"abcdefghijkmnopqrstuvwxyz23456789"[x%33]).join("")+"fam"};
+const newFid=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,x=>"abcdefghijkmnopqrstuvwxyz23456789"[x%33]).join("")+"fam"};
 // 가족 링크로 들어온 경우
 if(location.hash.startsWith("#join=")){try{const j=b64d(location.hash.slice(6));if(j&&j.c&&j.f){LS.set("babyConn",{cfg:j.c,fid:j.f});history.replaceState(null,"",location.pathname+"#home");route()}}catch(e){}}
 let unsubs=[];
