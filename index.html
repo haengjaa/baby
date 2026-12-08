@@ -31,43 +31,58 @@ button,input,textarea,select{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--rose);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:6px}
-.top h1{font-size:20px;flex:1}
-.me{border:1px solid var(--plum);background:var(--card);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
-.sync{font-size:12px;color:var(--mute);white-space:nowrap}
-.sync::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:5px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:10px}
+.top h1{font-size:19px;font-weight:700;flex:1}
+.me{border:0;background:var(--card);border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer;font-size:13px}
+.sync{font-size:0;white-space:nowrap}
+.sync::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute)}
 .sync.on::before{background:var(--mint)}.sync.off::before{background:var(--warn)}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,14px) 8px;max-width:860px;margin:0 auto;scrollbar-width:none}
-nav.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;font-size:15px;min-height:40px;display:flex;align-items:center}
-nav.tabs a[aria-current=page]{background:var(--plum);color:var(--bg);font-weight:700}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;width:min(440px,calc(100% - 24px));display:flex;justify-content:space-around;background:var(--card);border-radius:99px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+nav.tabs a{flex:1;text-decoration:none;color:var(--mute);border-radius:99px;font-size:12px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current=page]{color:var(--plum);background:color-mix(in srgb,var(--plum) 12%,transparent);font-weight:700}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </style>
 <header class="top">
-  <div class="wrap"><h1>우리 아기 혜택 수첩</h1><span class="sync" id="sync">연결 중</span><button class="me" id="meBtn">나는 …</button></div>
-  <nav class="tabs" id="tabs">
-    <a href="#home">이번 주</a><a href="#weeks">주차별 체크</a><a href="#benefits">혜택 모아보기</a><a href="#changes">바뀌는 제도</a><a href="#tips">알아둘 것</a><a href="#notes">우리 메모</a><a href="#setup">연결·공유</a>
-  </nav>
+  <div class="wrap"><h1>우리 아기</h1><span class="sync" id="sync" title="연결 상태">연결 중</span><button class="me" id="meBtn">나는 …</button></div>
 </header>
+<nav class="tabs" id="tabs" aria-label="메뉴">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="#weeks"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>체크</a>
+  <a href="#benefits"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>혜택</a>
+  <a href="#notes"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg>메모</a>
+  <a href="#more"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>더보기</a>
+</nav>
 
 <style>
 .view{display:none;padding:22px 0 60px}.view.on{display:block}
-.hero{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;background:var(--rose2);border-radius:22px;padding:20px}
-.ring{position:relative;aspect-ratio:1}.ring svg{width:100%;height:100%;display:block}
-.ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring b{font:700 52px/1 "Noto Sans KR",sans-serif;color:var(--plum)}
-.hero h2{font-size:clamp(26px,5vw,38px)}
-.due{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.due label{font-size:14px;color:var(--mute)}
-.due input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);font-size:16px}
-.strip{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-top:16px}
-.strip i{aspect-ratio:1;border-radius:6px;background:var(--card);border:1px solid var(--line);position:relative;font-style:normal;font-size:9px;display:grid;place-content:center;color:var(--mute)}
-.strip i.past{background:var(--rose)}.strip i.now{background:var(--plum);color:var(--bg);font-weight:700}
+.hero{background:var(--card);border-radius:24px;padding:18px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.ring{position:relative;width:96px;height:96px}.ring svg{width:100%;height:100%;display:block}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.ring b{font:700 26px/1 "Noto Sans KR",sans-serif}.ring .small{font-size:11px}
+.hero h2{font-size:22px;font-weight:700}
+.hero details{grid-column:1/-1;margin:0}.hero summary{font-size:13px;color:var(--mute)}
+.due{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.due label{font-size:13px;color:var(--mute)}
+.due input{min-height:44px;border:0;border-radius:12px;padding:6px 10px;background:var(--bg);font-size:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat{background:var(--card);border-radius:18px;padding:14px 16px}
+.stat .l{font-size:13px;color:var(--mute)}.stat .v{font-size:24px;font-weight:700;margin-top:2px;white-space:nowrap}
+.stat .x{font-size:12px;color:var(--mute);margin-top:2px}
+.strip{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.strip i{aspect-ratio:1;border-radius:6px;background:var(--bg);position:relative;font-style:normal;font-size:9px;display:grid;place-content:center;color:var(--mute)}
+.strip i.past{background:var(--line)}.strip i.now{background:var(--plum);color:var(--bg);font-weight:700}
 .strip i.has::after{content:"";position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:var(--warn)}
 .strip i.ok::after{background:var(--mint)}
-.sec{margin-top:28px}.sec h3{font-size:22px;margin-bottom:10px}
-.kd{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.kd div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.kd b{display:block;font:700 20px/1.3 "Noto Sans KR",sans-serif;color:var(--plum);white-space:nowrap}.kd div.past{opacity:.5}
-.empty{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
-@media(max-width:600px){.hero{grid-template-columns:1fr;text-align:center}.ring{max-width:200px;margin:0 auto}.due{justify-content:center}.strip{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.box2{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:10px}
+.sec{margin-top:24px}.sec h3{font-size:15px;font-weight:700;color:var(--mute);margin:0 4px 10px}
+.kd{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.kd div{flex:0 0 150px;scroll-snap-align:start;background:var(--card);border-radius:16px;padding:12px 14px}
+.kd b{display:block;font:700 17px/1.3 "Noto Sans KR",sans-serif;color:var(--plum);white-space:nowrap}.kd div.past{opacity:.45}
+.empty{padding:16px;background:var(--card);border-radius:16px;color:var(--mute);font-size:14px}
+@media(max-width:380px){.hero{grid-template-columns:80px minmax(0,1fr)}.ring{width:80px;height:80px}.strip{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:600px){.strip{grid-template-columns:repeat(10,minmax(0,1fr))}}
 </style>
 <main class="wrap">
 <section class="view" id="v-home">
@@ -75,15 +90,19 @@ nav.tabs a[aria-current=page]{background:var(--plum);color:var(--bg);font-weight
     <div class="ring"><svg id="ring" viewBox="0 0 120 120"></svg><div class="num"><b id="wk">–</b><span class="small" id="wkd">주</span></div></div>
     <div>
       <h2 id="heroT">출산예정일을 넣어 주세요</h2>
-      <p id="heroS" class="small" style="margin:6px 0 0">예정일을 넣으면 지금 몇 주인지, 이번 주에 챙길 것이 자동으로 나와요. 한 사람이 넣으면 배우자 화면에도 같이 바뀌어요.</p>
+      <p id="heroS" class="small" style="margin:4px 0 0">예정일을 넣으면 몇 주인지와 이번 주 할 일이 나와요.</p>
+    </div>
+    <details id="dueBox"><summary>출산예정일 바꾸기</summary>
       <div class="due">
         <label for="due">출산예정일</label><input type="date" id="due">
         <label for="lmp">또는 마지막 생리 시작일</label><input type="date" id="lmp">
-      </div>
-    </div>
+      </div></details>
   </div>
-  <div class="strip" id="strip" aria-label="40주 진행 띠"></div>
-  <p class="small">● 주황 점: 그 주에 챙길 일이 남음 · 초록 점: 모두 완료</p>
+  <div class="stats">
+    <a class="stat" href="#weeks" style="text-decoration:none;color:inherit"><div class="l">이번 주 할 일</div><div class="v" style="color:var(--plum)" id="stTodo">–</div><div class="x" id="stTodoX">&nbsp;</div></a>
+    <a class="stat" href="#benefits" style="text-decoration:none;color:inherit"><div class="l">받을 혜택(정부)</div><div class="v" style="color:var(--mint)" id="stSum">–</div><div class="x" id="stSumX">&nbsp;</div></a>
+  </div>
+  <div class="box2"><div class="small" style="margin-bottom:8px">40주 한눈에 · <span style="color:var(--warn)">●</span> 남은 일 <span style="color:var(--mint)">●</span> 완료</div><div class="strip" id="strip" aria-label="40주 진행 띠"></div></div>
   <div class="sec" id="newsWrap" style="display:none"><h3>새 소식</h3><div id="newsTop"></div></div>
   <div class="sec" id="keyWrap"><h3>우리 집 핵심 날짜</h3><div class="kd" id="keyDates"></div></div>
   <div class="sec"><h3>이번 주에 챙길 것</h3><div id="nowList"></div></div>
@@ -93,22 +112,22 @@ nav.tabs a[aria-current=page]{background:var(--plum);color:var(--bg);font-weight
 
 <style>
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip{border:0;background:var(--card);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
 .chip[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}
-.grp{margin:24px 0 8px;display:flex;align-items:baseline;gap:10px}.grp h3{font-size:22px}
-.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:8px}
+.grp{margin:24px 4px 8px;display:flex;align-items:baseline;gap:10px}.grp h3{font-size:17px;font-weight:700}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:18px;background:var(--card);margin-bottom:8px}
 .item.done{opacity:.72}.item.done .t{text-decoration:line-through;text-decoration-color:var(--mint)}
-.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--plum);background:transparent;cursor:pointer;display:grid;place-content:center;font-size:20px;color:transparent}
+.ck{width:44px;height:44px;border-radius:13px;border:2px solid var(--plum);background:transparent;cursor:pointer;display:grid;place-content:center;font-size:20px;color:transparent}
 .done .ck{background:var(--mint);border-color:var(--mint);color:#fff}
 .t{font-weight:700}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:13px;color:var(--mute)}
 .tag{border-radius:6px;padding:0 7px;background:var(--rose2);color:var(--plum);font-size:12px;white-space:nowrap}
-.tag.w{background:var(--plum);color:var(--bg)}.tag.late{background:var(--warn);color:#fff}.tag.unc{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.tag.w{background:color-mix(in srgb,var(--plum) 16%,transparent);color:var(--plum)}.tag.late{background:var(--warn);color:#fff}.tag.unc{background:transparent;border:1px solid var(--warn);color:var(--warn)}
 .by{color:var(--mint);font-weight:600}
 details{margin-top:4px}summary{cursor:pointer;font-size:14px;color:var(--plum);min-height:28px}
 details p{margin:6px 0;font-size:15px}
 </style>
 <section class="view" id="v-weeks">
-  <h2 style="font-size:32px">주차별 체크리스트</h2>
+  <h2 style="font-size:26px">주차별 체크리스트</h2>
   <p class="small">한 사람이 체크하면 배우자 화면에도 바로 표시돼요. 누가 언제 체크했는지도 남아요.</p>
   <div class="chips" id="wf"></div>
   <div id="weekList"></div>
@@ -116,7 +135,7 @@ details p{margin:6px 0;font-size:15px}
 
 <style>
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.ben{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}
+.ben{border:0;border-radius:20px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}
 .ben h4{margin:0;font-size:17px}
 .amt{font:700 24px/1.2 "Noto Sans KR",sans-serif;color:var(--plum)}
 .st{align-self:flex-start;font-size:12px;border-radius:6px;padding:1px 8px;font-weight:700}
@@ -124,14 +143,14 @@ details p{margin:6px 0;font-size:15px}
 .ben p{margin:0;font-size:15px}.ben .src{font-size:12px;color:var(--mute);margin-top:auto;padding-top:6px}
 </style>
 <section class="view" id="v-benefits">
-  <h2 style="font-size:32px">혜택 모아보기</h2>
+  <h2 style="font-size:26px">혜택 모아보기</h2>
   <p class="small"><span id="updTxt">2026년 12월 7일</span> 기준으로 확인한 내용이에요. 금액·조건은 바뀔 수 있으니 신청 전 해당 기관에서 꼭 다시 확인하세요. 주황 테두리는 <b>아직 확정되지 않았거나 확실하지 않은 것</b>이에요.</p>
   <div class="chips" id="bf"></div>
   <div class="bgrid" id="benList"></div>
 </section>
 
 <style>
-.news{border-left:4px solid var(--mint);background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px}.news .d{font-size:13px;color:var(--mute)}.news b{display:block}.news p{margin:4px 0 0;font-size:15px}
+.news{border-left:4px solid var(--mint);background:var(--card);border-radius:0 16px 16px 0;padding:10px 14px;margin-bottom:8px}.news .d{font-size:13px;color:var(--mute)}.news b{display:block}.news p{margin:4px 0 0;font-size:15px}
 .tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--rose);margin-left:8px}
 .tl li{position:relative;padding:0 0 22px 20px}
 .tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--plum)}
@@ -140,7 +159,7 @@ details p{margin:6px 0;font-size:15px}
 .callout{background:var(--rose2);border-radius:16px;padding:16px;margin:12px 0 22px}
 </style>
 <section class="view" id="v-changes">
-  <h2 style="font-size:32px">바뀌는 제도</h2>
+  <h2 style="font-size:26px">바뀌는 제도</h2>
   <div class="callout">
     <b>우리 집에 가장 중요한 것:</b> 출산예정일이 2027년 7월 23일이라 새 제도가 실제로 시작되는 7월 이후에 태어나요. 그래서 <b>2027년 새 제도(아이맞이지원금 + 아동기본수당)</b> 대상이 돼요. 대신 지금의 첫만남이용권·부모급여는 이 지원금에 합쳐져서 따로 받지 않는 구조예요.
   </div>
@@ -151,12 +170,12 @@ details p{margin:6px 0;font-size:15px}
 
 <style>
 .tips{display:grid;gap:12px}
-.tip{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px}
+.tip{border:0;border-radius:20px;background:var(--card);padding:16px}
 .tip h4{margin:0 0 6px;font-size:18px}.tip ul{margin:0;padding-left:20px}.tip li{margin:4px 0}
 .tip.red{border-color:var(--warn)}
 </style>
 <section class="view" id="v-tips">
-  <h2 style="font-size:32px">알아두면 좋은 것</h2>
+  <h2 style="font-size:26px">알아두면 좋은 것</h2>
   <div class="tips" id="tipList"></div>
 </section>
 
@@ -164,19 +183,26 @@ details p{margin:6px 0;font-size:15px}
 .nform{display:flex;gap:8px;margin:14px 0}
 .nform textarea{flex:1;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);font-size:16px;resize:vertical}
 .btn{border:0;background:var(--plum);color:var(--bg);border-radius:14px;padding:0 18px;min-height:48px;font-weight:700;cursor:pointer}
-.note{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:8px}
+.note{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 14px;border:0;border-radius:18px;background:var(--card);margin-bottom:8px}
 .note .tx{white-space:pre-wrap;overflow-wrap:anywhere}
 .note.done{opacity:.7}.note.done .tx{text-decoration:line-through}
 .del{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:44px;cursor:pointer;font-size:14px}
 </style>
+<section class="view" id="v-more">
+  <h2 style="font-size:26px;margin-bottom:14px">더보기</h2>
+  <a class="morel" href="#changes"><b>바뀌는 제도</b><span class="small">업데이트 기록 · 시행 일정</span></a>
+  <a class="morel" href="#tips"><b>알아둘 것</b><span class="small">꿀팁 · 병원에 가야 할 신호</span></a>
+  <a class="morel" href="#setup"><b>연결 · 공유</b><span class="small">아내와 같이 보기 · Firebase</span></a>
+</section>
+<style>.morel{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:10px;text-decoration:none;color:var(--ink)}</style>
 <section class="view" id="v-notes">
-  <h2 style="font-size:32px">우리 메모</h2>
+  <h2 style="font-size:26px">우리 메모</h2>
   <p class="small">장 볼 것, 병원에서 물어볼 것, 따로 챙길 일을 적어 두세요. 둘 다 같은 메모를 봐요.</p>
   <form class="nform" id="nform"><textarea id="ntext" placeholder="예: 다음 검진 때 철분제 언제부터 먹는지 물어보기" maxlength="500"></textarea><button class="btn">추가</button></form>
   <div id="noteList"></div>
 </section>
 <style>
-.box{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;margin-bottom:14px}
+.box{border:0;border-radius:20px;background:var(--card);padding:16px;margin-bottom:14px}
 .box h3{font-size:20px;margin-bottom:8px}.box ol{margin:0;padding-left:20px}.box li{margin:5px 0}
 .box textarea,.box input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:14px;font-family:ui-monospace,monospace}
 .box textarea{min-height:150px}
@@ -186,7 +212,7 @@ details p{margin:6px 0;font-size:15px}
 pre.rules{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;overflow-x:auto}
 </style>
 <section class="view" id="v-setup">
-  <h2 style="font-size:32px">연결 · 공유</h2>
+  <h2 style="font-size:26px">연결 · 공유</h2>
   <div class="box" id="stBox"><h3>지금 상태</h3><p id="stText" style="margin:0">확인 중…</p>
     <div class="row" id="stLinkRow" style="display:none"><input type="text" id="joinLink" readonly><button class="btn" id="copyLink">아내에게 보낼 링크 복사</button></div>
     <p class="small" id="stLinkHelp" style="display:none">이 링크를 카톡으로 보내서 아내분 폰에서 한 번 열면 자동으로 연결돼요. 링크를 아는 사람은 누구나 수첩을 볼 수 있으니 둘만 가지고 계세요.</p>
@@ -240,8 +266,9 @@ service cloud.firestore {
 {
 /* ---------- 데이터 ---------- */
 // w:[시작주, 끝주]  41=출산 직후(1개월), 42=출산 후 1년
-let ITEMS=[],BEN=[],TL=[],TIPS=[],NEWS=[],UPDATED="";
-async function loadData(){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});const d=await r.json();ITEMS=d.ITEMS||[];BEN=d.BEN||[];TL=d.TL||[];TIPS=d.TIPS||[];NEWS=d.NEWS||[];UPDATED=d.UPDATED||""}catch(e){try{const r=await fetch("data.json");const d=await r.json();ITEMS=d.ITEMS;BEN=d.BEN;TL=d.TL;TIPS=d.TIPS;NEWS=d.NEWS||[];UPDATED=d.UPDATED||""}catch(x){}}}
+let ITEMS=[],BEN=[],TL=[],TIPS=[],NEWS=[],UPDATED="",SUM=null;
+const SIZE={4:"양귀비씨",5:"참깨",6:"렌틸콩",7:"블루베리",8:"라즈베리",9:"체리",10:"딸기",11:"무화과",12:"라임",13:"레몬",14:"복숭아",15:"사과",16:"아보카도",17:"석류",18:"고구마",19:"망고",20:"바나나",21:"당근",22:"파파야",23:"자몽",24:"옥수수",25:"콜리플라워",26:"양상추",27:"양배추",28:"가지",29:"단호박",30:"오이 두 개",31:"코코넛",32:"배추",33:"파인애플",34:"멜론",35:"허니듀 멜론",36:"로메인 상추",37:"근대 한 단",38:"대파 한 단",39:"작은 수박",40:"수박"};
+async function loadData(){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});const d=await r.json();ITEMS=d.ITEMS||[];BEN=d.BEN||[];TL=d.TL||[];TIPS=d.TIPS||[];NEWS=d.NEWS||[];UPDATED=d.UPDATED||"";SUM=d.SUM||null}catch(e){try{const r=await fetch("data.json");const d=await r.json();ITEMS=d.ITEMS;BEN=d.BEN;TL=d.TL;TIPS=d.TIPS;NEWS=d.NEWS||[];UPDATED=d.UPDATED||""}catch(x){}}}
 
 /* ---------- 상태 ---------- */
 const $=s=>document.querySelector(s);
@@ -272,16 +299,19 @@ function itemHTML(i,cw){
 function renderHome(){
   const k=week(),cw=k?k.w:null;
   const R=52,C=2*Math.PI*R,p=k?Math.min(Math.max(k.w*7+k.d,0),280)/280:0;
-  $("#ring").innerHTML=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--rose)" stroke-width="10"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--plum)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/>`;
+  $("#ring").innerHTML=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--plum)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/>`;
   $("#due").value=due;
   if(k){$("#wk").textContent=Math.max(k.w,0);$("#wkd").textContent=`주 ${k.d}일`;
     const tri=k.w<14?"임신 초기":k.w<28?"임신 중기":k.w<=40?"임신 후기":"출산 후";
-    $("#heroT").textContent=k.left>=0?`${tri} · 출산까지 ${k.left}일`:`${tri} · 출산 예정일로부터 ${-k.left}일`;
-    $("#heroS").textContent=`출산예정일 ${due.replace(/-/g,".")}. 날짜는 병원에서 받은 예정일로 고쳐 주세요.`}
+    $("#heroT").textContent=k.left>=0?`출산까지 ${k.left}일`:`출산 예정일로부터 ${-k.left}일`;
+    const sz=SIZE[k.w];$("#heroS").textContent=`${tri} · 예정일 ${due.replace(/-/g,".")}`+(sz?` · ${sz}만 해요`:"");}
   else{$("#wk").textContent="–";$("#wkd").textContent="주"}
   let s="";for(let w=1;w<=40;w++){const its=ITEMS.filter(i=>i.w[0]<=w&&i.w[1]>=w);const left=its.some(i=>!checks[i.id]);s+=`<i class="${cw!=null&&w<cw?"past":""}${w===cw?" now":""}${its.length?(left?" has":" has ok"):""}" title="${w}주">${w}</i>`}
   $("#strip").innerHTML=s;
   const ef=t=>`<div class="empty">${t}</div>`;
+  if(SUM){$("#stSum").textContent=SUM.a;$("#stSumX").textContent=SUM.x}
+  if(cw!=null){const cx=cw>40?41:cw,todo=ITEMS.filter(i=>!checks[i.id]&&i.w[0]<=cx).length;$("#stTodo").textContent=todo+"개";$("#stTodoX").textContent=todo?"놓친 것 포함":"모두 끝!"}
+  $("#dueBox").open=!due;
   $("#keyWrap").style.display=due?"":"none";
   if(due){const D=pd(due),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},T=today(),L=lmpD();
     const K=[["임신기 근로시간 단축(초기) 끝",add(L,84)],["1차 기형아 검사(11~13주)",add(L,77)],["정밀 초음파(20~24주) 시작",add(L,140)],["엄마보험·태아보험 가입 마감(22주)",add(L,154)],["백일해 접종 가능(27주~)",add(L,189)],["후기 근로시간 단축(32주~)",add(L,224)],["출산휴가 가장 이른 시작",add(D,-45)],["산후도우미 신청 시작(예정일 40일 전)",add(D,-40)],["출산휴가 끝·복직(6/8 시작 기준)",add(D,44)],["출산예정일",D],["출생신고 마감(출생 후 1개월, 예정일 기준)",add(D,30)],["산후도우미 신청 마감(출생 후 60일)",add(D,60)]];
@@ -324,10 +354,10 @@ function renderNotes(){
 function renderAll(){renderHome();renderWeeks();renderBen();renderNotes()}
 
 /* ---------- 라우팅 ---------- */
-const VIEWS=["home","weeks","benefits","changes","tips","notes","setup"];
+const VIEWS=["home","weeks","benefits","changes","tips","notes","setup","more"];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"home";
   VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
-  document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const tv=["changes","tips","setup"].includes(v)?"more":v;document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+tv)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   scrollTo(0,0)}
 addEventListener("hashchange",route);
 
