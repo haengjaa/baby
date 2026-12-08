@@ -284,7 +284,7 @@ function renderHome(){
   const ef=t=>`<div class="empty">${t}</div>`;
   $("#keyWrap").style.display=due?"":"none";
   if(due){const D=pd(due),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},T=today(),L=lmpD();
-    const K=[["임신기 근로시간 단축(초기) 끝",add(L,84)],["1차 기형아 검사(11~13주)",add(L,77)],["정밀 초음파(20~24주) 시작",add(L,140)],["백일해 접종 가능(27주~)",add(L,189)],["후기 근로시간 단축(32주~)",add(L,224)],["출산휴가 가장 이른 시작",add(D,-45)],["산후도우미 신청 시작(예정일 40일 전)",add(D,-40)],["출산휴가 끝·복직(6/8 시작 기준)",add(D,44)],["출산예정일",D],["출생신고 마감(출생 후 1개월, 예정일 기준)",add(D,30)],["산후도우미 신청 마감(출생 후 60일)",add(D,60)]];
+    const K=[["임신기 근로시간 단축(초기) 끝",add(L,84)],["1차 기형아 검사(11~13주)",add(L,77)],["정밀 초음파(20~24주) 시작",add(L,140)],["엄마보험·태아보험 가입 마감(22주)",add(L,154)],["백일해 접종 가능(27주~)",add(L,189)],["후기 근로시간 단축(32주~)",add(L,224)],["출산휴가 가장 이른 시작",add(D,-45)],["산후도우미 신청 시작(예정일 40일 전)",add(D,-40)],["출산휴가 끝·복직(6/8 시작 기준)",add(D,44)],["출산예정일",D],["출생신고 마감(출생 후 1개월, 예정일 기준)",add(D,30)],["산후도우미 신청 마감(출생 후 60일)",add(D,60)]];
     $("#keyDates").innerHTML=K.sort((x,y)=>x[1]-y[1]).map(([t,d])=>`<div class="${d<T?"past":""}"><b>${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</b><span class="small">${t}</span></div>`).join("")}
   if(cw==null){const t=ef("출산예정일을 넣으면 여기에 이번 주 할 일이 나와요.");$("#nowList").innerHTML=t;$("#lateList").innerHTML="";$("#nextList").innerHTML=ITEMS.slice(0,4).map(i=>itemHTML(i,null)).join("");return}
   const cwx=cw>40?41:cw;
