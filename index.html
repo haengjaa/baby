@@ -39,7 +39,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .sync::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute)}
 .sync.on::before{background:var(--mint)}.sync.off::before{background:var(--warn)}
 nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;width:min(440px,calc(100% - 24px));display:flex;justify-content:space-around;background:var(--card);border-radius:99px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-nav.tabs a{flex:1;text-decoration:none;color:var(--mute);border-radius:99px;font-size:12px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs a{flex:1;min-width:0;white-space:nowrap;text-decoration:none;color:var(--mute);border-radius:99px;font-size:12px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav.tabs a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current=page]{color:var(--plum);background:color-mix(in srgb,var(--plum) 12%,transparent);font-weight:700}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -51,6 +51,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
   <a href="#weeks"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>체크</a>
   <a href="#benefits"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>혜택</a>
+  <a href="#card"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></svg>행복카드</a>
   <a href="#notes"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg>메모</a>
   <a href="#more"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>더보기</a>
 </nav>
@@ -188,6 +189,23 @@ details p{margin:6px 0;font-size:15px}
 .note.done{opacity:.7}.note.done .tx{text-decoration:line-through}
 .del{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:44px;cursor:pointer;font-size:14px}
 </style>
+<section class="view" id="v-card">
+  <h2 style="font-size:26px">국민행복카드 사용법</h2>
+  <p class="small" id="cardUpd" style="margin:4px 0 14px">&nbsp;</p>
+  <div class="stats" id="cardTop"></div>
+  <div id="cardSecs"></div>
+  <div class="cs"><h4>참고한 곳</h4><ul id="cardSrc"></ul></div>
+</section>
+<style>
+.cs{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:10px}
+.cs h4{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.cs h4 i{font-style:normal;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px}
+.cs.ok h4 i{background:color-mix(in srgb,var(--mint) 18%,transparent);color:var(--mint)}
+.cs.no h4 i{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.cs.tip h4 i{background:color-mix(in srgb,var(--plum) 18%,transparent);color:var(--plum)}
+.cs ul{margin:0;padding-left:20px}.cs li{margin:5px 0;font-size:15px}
+.cs .u{color:var(--warn);font-size:12px;white-space:nowrap}
+</style>
 <section class="view" id="v-more">
   <h2 style="font-size:26px;margin-bottom:14px">더보기</h2>
   <a class="morel" href="#changes"><b>바뀌는 제도</b><span class="small">업데이트 기록 · 시행 일정</span></a>
@@ -266,9 +284,9 @@ service cloud.firestore {
 {
 /* ---------- 데이터 ---------- */
 // w:[시작주, 끝주]  41=출산 직후(1개월), 42=출산 후 1년
-let ITEMS=[],BEN=[],TL=[],TIPS=[],NEWS=[],UPDATED="",SUM=null;
+let ITEMS=[],BEN=[],TL=[],TIPS=[],NEWS=[],UPDATED="",SUM=null,CARD=null;
 const SIZE={4:"양귀비씨",5:"참깨",6:"렌틸콩",7:"블루베리",8:"라즈베리",9:"체리",10:"딸기",11:"무화과",12:"라임",13:"레몬",14:"복숭아",15:"사과",16:"아보카도",17:"석류",18:"고구마",19:"망고",20:"바나나",21:"당근",22:"파파야",23:"자몽",24:"옥수수",25:"콜리플라워",26:"양상추",27:"양배추",28:"가지",29:"단호박",30:"오이 두 개",31:"코코넛",32:"배추",33:"파인애플",34:"멜론",35:"허니듀 멜론",36:"로메인 상추",37:"근대 한 단",38:"대파 한 단",39:"작은 수박",40:"수박"};
-async function loadData(){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});const d=await r.json();ITEMS=d.ITEMS||[];BEN=d.BEN||[];TL=d.TL||[];TIPS=d.TIPS||[];NEWS=d.NEWS||[];UPDATED=d.UPDATED||"";SUM=d.SUM||null}catch(e){try{const r=await fetch("data.json");const d=await r.json();ITEMS=d.ITEMS;BEN=d.BEN;TL=d.TL;TIPS=d.TIPS;NEWS=d.NEWS||[];UPDATED=d.UPDATED||""}catch(x){}}}
+async function loadData(){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});const d=await r.json();ITEMS=d.ITEMS||[];BEN=d.BEN||[];TL=d.TL||[];TIPS=d.TIPS||[];NEWS=d.NEWS||[];UPDATED=d.UPDATED||"";SUM=d.SUM||null;CARD=d.CARD||null}catch(e){try{const r=await fetch("data.json");const d=await r.json();ITEMS=d.ITEMS;BEN=d.BEN;TL=d.TL;TIPS=d.TIPS;NEWS=d.NEWS||[];UPDATED=d.UPDATED||""}catch(x){}}}
 
 /* ---------- 상태 ---------- */
 const $=s=>document.querySelector(s);
@@ -351,10 +369,17 @@ function renderStatic(){renderNews();
 function renderNotes(){
   $("#noteList").innerHTML=notes.length?notes.map(n=>`<div class="note${n.done?" done":""}"><button class="ck" style="${n.done?"background:var(--mint);border-color:var(--mint);color:#fff":""}" data-nd="${esc(n.id)}" aria-label="완료">✓</button><div><div class="tx">${esc(n.text)}</div><div class="small">${esc(n.by)} · ${ago(n.at)}</div></div><button class="del" data-nx="${esc(n.id)}">삭제</button></div>`).join(""):'<div class="empty">아직 메모가 없어요.</div>';
 }
-function renderAll(){renderHome();renderWeeks();renderBen();renderNotes()}
+function renderCard(){if(!CARD)return;
+  const exp=due?(()=>{const d=pd(due);return `${d.getFullYear()+2}.${d.getMonth()+1}.${d.getDate()}`})():"예정일 입력 필요";
+  $("#cardUpd").textContent=(CARD.upd||"")+" 기준으로 확인한 내용이에요. 금액·사용처는 바뀔 수 있어요.";
+  $("#cardTop").innerHTML=`<div class="stat"><div class="l">진료비 바우처</div><div class="v" style="color:var(--mint)">${esc(CARD.amt)}</div><div class="x">${esc(CARD.amtx)}</div></div><div class="stat"><div class="l">사용 기한(예정일+2년)</div><div class="v" style="color:var(--plum)">${esc(exp)}</div><div class="x">지나면 남은 돈 자동 소멸</div></div>`;
+  const L={ok:"쓸 수 있어요",no:"안 돼요",tip:"꿀팁",info:"알아두기"};
+  $("#cardSecs").innerHTML=(CARD.secs||[]).map(c=>`<div class="cs ${esc(c.k)}"><h4>${esc(c.h)}${L[c.k]?`<i>${L[c.k]}</i>`:""}</h4><ul>${c.li.map(x=>{const u=/\(확실하지 않음[^)]*\)|\(추측입니다\)/.test(x);return `<li>${esc(x)}</li>`}).join("")}</ul></div>`).join("");
+  $("#cardSrc").innerHTML=(CARD.src||[]).map(x=>`<li class="small">${/^https:\/\//.test(x.l||"")?`<a href="${esc(x.l)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}</li>`).join("");}
+function renderAll(){renderCard();renderHome();renderWeeks();renderBen();renderNotes()}
 
 /* ---------- 라우팅 ---------- */
-const VIEWS=["home","weeks","benefits","changes","tips","notes","setup","more"];
+const VIEWS=["home","weeks","benefits","changes","tips","notes","setup","more","card"];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"home";
   VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
   const tv=["changes","tips","setup"].includes(v)?"more":v;document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+tv)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
